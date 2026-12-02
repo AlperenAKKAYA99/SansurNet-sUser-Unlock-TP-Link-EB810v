@@ -1,21 +1,77 @@
-MIT License
+SansurNet Attribution & Commit ShareAlike License (Copyleft)
+==================================================================
 
-Copyright (c) 2026 Alperen Akkaya
+Proje      : SansurNet sUser Unlock (TP-Link EB810v)
+Telif Hakki: Copyright (c) 2026 Alperen AKKAYA
+Web        : https://alperenakkaya.dev
+Kaynak     : https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+------------------------------------------------------------------
+TURKCE LISANS KOSULLARI
+------------------------------------------------------------------
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Bu yazilim, kaynak kodlari ve beraberindeki tum dokumantasyon asagidaki
+kosullara uyulmasi sartiyla incelenebilir, kullanilabilir, kopyalanabilir,
+degistirilebilir ve yeniden dagitilabilir:
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. ATIF ZORUNLULUGU (Attribution)
+   - Bu projeyi veya projeden alinan herhangi bir kod parcasini, arayuzu,
+     gorseli ya da ikili paketi kullanan, fork eden, tureten veya yeniden
+     dagitan her kisi ve kurum; asagidaki atif bilgilerini kaynak kodda,
+     dokumantasyonda (README vb.) ve gorunur haklar bildiriminde eksiksiz
+     korumak ve acikca belirtmek zorundadir:
+       * Proje Adi  : SansurNet sUser Unlock
+       * Gelistirici: Alperen AKKAYA (https://alperenakkaya.dev)
+       * Kaynak URL : https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v
+   - Ozgun telif ve gelistirici bildirimleri silinemez, gizlenemez veya
+     baska bir sahsa aitmis gibi gosterilemez.
+
+2. DEGISIKLIKLERIN COMMIT ILE PAYLASILMASI (Copyleft & Commit Sharing)
+   - Bu proje uzerinde yapilan her turlu degisiklik, hata duzeltmesi,
+     yeni ozellik, fork veya turev calisma; degisikliklerin acikca
+     izlenebildigi acik kaynak kod deposu ve anlamli commit gecmisi
+     (tercihen ana repoya Pull Request veya kamuya acik commit'ler)
+     ile toplulukla paylasilmalidir.
+   - Degistirilmis veya turetilmis surumlerin kaynak kodu ve yapilan
+     degisikliklere iliskin commit kayitlari ayni lisans altinda kamuya
+     acik tutulmak zorundadir.
+   - Bu proje veya degistirilmis surumleri kapali kaynak yazilim haline
+     getirilerek kaynak kodu/commit gecmisi gizli sekilde dagitilamaz.
+
+3. EGITIM AMACI, TAVSIYE EDILMEMESİ VE SORUMLULUK REDDI
+   - Bu yazilim yalnizca egitim, teknik ogrenim ve yetkili arastirma
+     amacli paylasilmistir; aktif/uretim modemlerde kullanilmasi tavsiye
+     edilmez.
+   - Yazilim "OLDUGU GIBI" (AS IS), hicbir acik veya zimni garanti
+     verilmeksizin sunulmaktadir. Cihaz garantisi iptali, ISS sozlesme
+     ihlali, yapilandirma bozulmasi, erisim/veri kaybi, hesap kilidi veya
+     dogabilecek her turlu hukuki ve maddi sonuctan yalnizca yazilimi
+     calistiran kullanici sorumludur (bkz. DISCLAIMER.md).
+
+------------------------------------------------------------------
+ENGLISH TERMS (SUMMARY & ENFORCEABLE NOTICE)
+------------------------------------------------------------------
+
+Permission to use, copy, modify, fork, and distribute this software and
+its documentation is granted strictly subject to the following terms:
+
+1. MANDATORY ATTRIBUTION
+   Every distribution, fork, or derivative work must clearly preserve and
+   credit the original project ("SansurNet sUser Unlock"), author
+   ("Alperen AKKAYA" / https://alperenakkaya.dev), and official source URL
+   (https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v).
+
+2. MANDATORY PUBLIC SHARING OF MODIFICATIONS VIA COMMITS (COPYLEFT)
+   All modifications, patches, forks, or derivative works made to this
+   codebase must remain open-source under these exact same license terms
+   and must be published with transparent, publicly accessible commit
+   history (e.g., public Git commits and/or Pull Requests back to the
+   upstream repository) documenting the changes made.
+
+3. EDUCATIONAL PURPOSE & DISCLAIMER OF WARRANTY ("AS IS")
+   This software is provided strictly for educational and authorized
+   research purposes and is NOT recommended for production or active
+   ISP equipment. IT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+   In no event shall the author be liable for any damages, bricked devices,
+   voided warranties, ISP terms violations, or legal claims arising from
+   its use (see DISCLAIMER.md).

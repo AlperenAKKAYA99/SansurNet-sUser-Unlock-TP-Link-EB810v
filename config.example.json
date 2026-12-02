@@ -1,0 +1,22 @@
+{
+  "router": "192.168.0.1",
+  "admin_user": "admin",
+  "admin_password": "",
+  "target_user": "sUser",
+  "new_password": "",
+  "user_instance": 2,
+  "acs_port": 7547,
+  "bind_ip": null,
+  "inform_interval": 30,
+  "timeout": 180,
+  "login_timeout": 30,
+  "headless": true,
+  "browser_channel": "msedge",
+  "restore_acs": true,
+  "verify": true,
+  "dry_run": false,
+  "yes": false,
+  "state_file": "suser_unlock.restore.json",
+  "log_file": "suser_unlock.log",
+  "capture_dir": "acs_requests"
+}

@@ -1,0 +1,3 @@
+# Saf Python 3.10+ standart kütüphanesi ile çalışır (harici paket veya Edge/Playwright gerekmez).
+# Yalnızca hata ayıklama için --show-browser kullanacaksanız opsiyonel olarak yükleyin:
+# playwright>=1.40
