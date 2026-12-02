@@ -13,7 +13,7 @@
 
 Projeyi faydalı bulduysanız GitHub'da **★ Star** vererek destek olabilirsiniz!
 
-[alperenakkaya.dev](https://alperenakkaya.dev) · [GitHub Proje Sayfası](https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v) · [Lisans (LICENSE.txt)](LICENSE.txt) · [Sorumluluk Reddi (DISCLAIMER)](DISCLAIMER.md)
+[alperenakkaya.dev](https://alperenakkaya.dev) · [GitHub Proje Sayfası](https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v) · [Lisans (LICENSE)](LICENSE) · [Sorumluluk Reddi (DISCLAIMER)](DISCLAIMER.md)
 
 </div>
 
@@ -245,7 +245,7 @@ python -B build.py --clean
 
 ## Lisans (Atıf & Commit Paylaşım Şartı) ve Sorumluluk Reddi
 
-- **Lisans ([LICENSE.txt](LICENSE.txt)):** Bu proje üzerindeki tüm kullanımlarda, fork veya türev çalışmalarda **SansurNet sUser Unlock**, geliştirici **Alperen AKKAYA (`alperenakkaya.dev`)** ve [resmi repo adresi](https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v) için **açık atıf** yapılması ve proje üzerinde yapılan **tüm değişikliklerin açık commit geçmişiyle (kamuya açık kaynak / Pull Request) paylaşılması** zorunludur.
+- **Lisans ([LICENSE](LICENSE)):** Bu proje üzerindeki tüm kullanımlarda, fork veya türev çalışmalarda **SansurNet sUser Unlock**, geliştirici **Alperen AKKAYA (`alperenakkaya.dev`)** ve [resmi repo adresi](https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v) için **açık atıf** yapılması ve proje üzerinde yapılan **tüm değişikliklerin açık commit geçmişiyle (kamuya açık kaynak / Pull Request) paylaşılması** zorunludur.
 - **Eğitim Amaçlıdır — Tavsiye Edilmez:** Yalnızca eğitim ve yetkili laboratuvar araştırması amacıyla sunulmuştur; aktif/üretim modemlerde uygulanması tavsiye edilmez.
 - **Sorumluluk Reddi ([DISCLAIMER.md](DISCLAIMER.md)):** Yazılım `"OLDUĞU GİBİ"` (`AS IS`) verilir; garanti iptali, İSS sözleşme ihlali, bağlantı kesintisi, veri/yapılandırma kaybı ve doğabilecek her türlü hukuki sonuç tamamen kullanıcıya aittir.
 
@@ -257,6 +257,6 @@ Geliştirici: **[alperenakkaya.dev](https://alperenakkaya.dev)** · **[SansurNet
 
 Projeyi beğendiyseniz **★ Star** bırakmayı unutmayın!
 
-<sub>Yalnızca eğitim amaçlıdır · Atıf & Commit Paylaşım Şartlı Lisans (LICENSE.txt) · Tüm sorumluluk kullanıcıya aittir.</sub>
+<sub>Yalnızca eğitim amaçlıdır · Atıf & Commit Paylaşım Şartlı Lisans (LICENSE) · Tüm sorumluluk kullanıcıya aittir.</sub>
 
 </div>

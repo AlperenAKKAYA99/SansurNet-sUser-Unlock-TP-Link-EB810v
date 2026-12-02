@@ -151,10 +151,14 @@ def build_os_bundles(dist_dir: Path, pyz_path: Path, targets: Iterable[str] = VA
     created: list[Path] = []
     common_docs = [
         ("README.md", (ROOT / "README.md").read_bytes()),
-        ("LICENSE.txt", (ROOT / "LICENSE.txt").read_bytes()),
         ("DISCLAIMER.md", (ROOT / "DISCLAIMER.md").read_bytes()),
         ("config.example.json", (ROOT / "config.example.json").read_bytes()),
     ]
+    for lic_name in ("LICENSE", "LICENSE.txt"):
+        lic_path = ROOT / lic_name
+        if lic_path.is_file():
+            common_docs.insert(1, (lic_name, lic_path.read_bytes()))
+            break
     pyz_bytes = pyz_path.read_bytes()
 
     if "windows" in chosen:
