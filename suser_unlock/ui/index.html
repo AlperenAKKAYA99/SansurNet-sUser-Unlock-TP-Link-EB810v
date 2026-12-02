@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="suser-token" content="__SUSER_TOKEN__">
+  <title>SansurNet sUser Unlock — TP-Link EB810v</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <script>
+    try {
+      if (localStorage.getItem("suser-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Top Dark Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <img src="/logo_dark.png" alt="" width="34" height="34">
+          </div>
+          <div>
+            <div class="brand-name">SansurNet sUser Unlock</div>
+            <div class="brand-model">TP-Link EB810v · Beta v0.9.0</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="health-pill" id="btn-health-pill" title="Bağlantı durumunu yenile">
+            <span class="health-dot" id="health-dot"></span>
+            <span id="health-text">Modem kontrol ediliyor…</span>
+          </button>
+          <button type="button" class="top-link" id="btn-theme-toggle" title="Açık / Koyu tema değiştir">
+            Koyu Mod
+          </button>
+          <button type="button" class="top-link" id="btn-open-settings">Ayarlar</button>
+          <button type="button" class="top-link" id="btn-open-logs">
+            Kayıtlar <span class="top-count" id="log-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered White Surface -->
+    <main class="main-wrap">
+      <!-- Recovery alert (only shown if previous ACS wasn't restored) -->
+      <div class="recovery-bar hidden" id="recovery-banner" role="alert">
+        <div>
+          <strong>Önceki modem ayarı yarım kalmış</strong>
+          <p id="recovery-detail">Orijinal yönetim sunucusu ayarını tek tıkla geri yükleyebilirsiniz.</p>
+        </div>
+        <button type="button" class="btn btn-dark btn-sm" id="btn-restore-pending">Geri Yükle</button>
+      </div>
+
+      <!-- 3-Step Progress Indicator -->
+      <nav class="wizard-steps" aria-label="Adımlar">
+        <button type="button" class="w-step active" data-goto="1" id="nav-step-1">
+          <span class="w-num">1</span>
+          <span class="w-label">Modeme Bağlan</span>
+        </button>
+        <div class="w-line"></div>
+        <button type="button" class="w-step" data-goto="2" id="nav-step-2">
+          <span class="w-num">2</span>
+          <span class="w-label">Özellikleri Seç</span>
+        </button>
+        <div class="w-line"></div>
+        <button type="button" class="w-step" data-goto="3" id="nav-step-3">
+          <span class="w-num">3</span>
+          <span class="w-label">Uygula ve Bitir</span>
+        </button>
+      </nav>
+
+      <!-- Main Card -->
+      <section class="card">
+        <!-- STEP 1: Connect & Detect -->
+        <div class="step-pane" id="pane-step-1">
+          <div class="card-head">
+            <h1>Modeminize giriş yapın</h1>
+            <p class="subtitle">
+              Modem arayüzüne girdiğiniz standart kullanıcı adı ve şifreyi yazın. Gerisini program otomatik kontrol eder.
+            </p>
+          </div>
+
+          <div class="router-inline">
+            <span class="router-inline-label">Modem Adresi:</span>
+            <strong id="router-display">192.168.0.1</strong>
+            <button type="button" class="inline-edit-btn" id="btn-toggle-ip">Değiştir</button>
+          </div>
+
+          <div class="router-ip-editor hidden" id="router-ip-editor">
+            <div class="field-row">
+              <label for="input-router">Router IP Adresi</label>
+              <div class="mini-chips">
+                <button type="button" class="mini-chip" data-router="192.168.0.1">192.168.0.1</button>
+                <button type="button" class="mini-chip" data-router="192.168.1.1">192.168.1.1</button>
+                <button type="button" class="mini-chip hidden" id="btn-gateway-chip" data-router=""></button>
+              </div>
+            </div>
+            <input id="input-router" type="text" value="192.168.0.1" spellcheck="false">
+          </div>
+
+          <div class="field-stack">
+            <div class="field">
+              <div class="field-row">
+                <label for="input-admin-user">Kullanıcı Adı</label>
+                <div class="seg-mini">
+                  <button type="button" class="seg-mini-btn active" data-user="admin">admin</button>
+                  <button type="button" class="seg-mini-btn" data-user="sUser">sUser</button>
+                </div>
+              </div>
+              <input id="input-admin-user" type="text" value="admin" spellcheck="false" autocomplete="username">
+            </div>
+
+            <div class="field">
+              <label for="input-admin-password">Modem Şifresi</label>
+              <div class="pass-wrap">
+                <input id="input-admin-password" type="password" placeholder="Modem giriş şifreniz" autocomplete="current-password">
+                <button type="button" class="vis-btn toggle-vis" data-target="input-admin-password">Göster</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lockout-note" id="lockout-meter">
+            <span class="lockout-dot"></span>
+            <span id="lockout-text">Güvenlik: 5 hatalı denemede modem girişi 10 dk kilitlenir (Hatalı: 0 / 5)</span>
+          </div>
+
+          <p class="subtitle" style="margin-top: 10px; font-size: 12px; line-height: 1.45;">
+            <strong>Yasal Uyarı:</strong> Bu yazılım yalnızca eğitim ve araştırma amaçlıdır; modeme müdahale edilmesi tavsiye edilmez. Doğabilecek teknik, garanti, İSS ve yasal sorumluluk kullanıcıya aittir.
+          </p>
+
+          <div class="card-footer">
+            <button type="button" class="btn btn-dark btn-xl" id="btn-connect">
+              Bağlan ve Yetkiyi Doğrula →
+            </button>
+            <p class="subtitle" style="margin: 6px 0 0; font-size: 12.5px;">
+              Giriş yapıldıktan sonra rolünüze (Standart Kullanıcı / Süper Yönetici) uygun seçenekler açılır.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 2: Simple Toggles -->
+        <div class="step-pane hidden" id="pane-step-2">
+          <div class="card-head">
+            <div class="head-with-back">
+              <button type="button" class="back-btn" id="btn-back-step1">← Geri</button>
+              <span class="role-badge" id="step2-role-badge">Kontrol Edildi</span>
+            </div>
+            <h1 id="step2-title">Hangi özellikleri açalım?</h1>
+            <p class="subtitle" id="discovery-summary-text">
+              Açmak istediğiniz özellikleri seçin ve alttaki tek butona tıklayın.
+            </p>
+          </div>
+
+          <!-- Toggle Item 1: sUser Superadmin Password -->
+          <div class="feature-card" id="card-suser">
+            <div class="feature-top">
+              <div class="feature-info">
+                <div class="feature-title-row">
+                  <h3>Süper Yönetici (sUser) Şifresi</h3>
+                  <span class="state-pill" id="pill-suser-state">Güncelle</span>
+                </div>
+                <p>Modemin tüm gizli ayarlarını açan <code>sUser</code> hesabı için yeni bir şifre belirleyin.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="chk-patch-suser" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="feature-body" id="body-suser">
+              <div class="field-row" style="margin-bottom: 6px;">
+                <label for="input-new-password">Yeni sUser Şifresi</label>
+                <div class="mini-chips">
+                  <button type="button" class="mini-chip" id="btn-gen-password">Otomatik Oluştur</button>
+                  <button type="button" class="mini-chip" id="btn-copy-password">Kopyala</button>
+                </div>
+              </div>
+              <div class="pass-wrap">
+                <input id="input-new-password" type="password" placeholder="En az 8 karakter (boşluksuz)" minlength="8" maxlength="32">
+                <button type="button" class="vis-btn toggle-vis" data-target="input-new-password">Göster</button>
+              </div>
+              <div class="rule-line">
+                <span class="rule-item" id="rule-len">• 8–32 karakter</span>
+                <span class="rule-item" id="rule-space">• Boşluk yok</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toggle Item 2: SSH Port 22 -->
+          <div class="feature-card">
+            <div class="feature-top">
+              <div class="feature-info">
+                <div class="feature-title-row">
+                  <h3>SSH Erişimi (Port <span id="lbl-ssh-port">22</span>)</h3>
+                  <span class="state-pill" id="badge-ssh">Bilinmiyor</span>
+                </div>
+                <p>Modeme bilgisayarınızdan SSH terminali ile bağlanmanızı sağlar.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="chk-ssh-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Toggle Item 3: Telnet Port 2323 -->
+          <div class="feature-card">
+            <div class="feature-top">
+              <div class="feature-info">
+                <div class="feature-title-row">
+                  <h3>Telnet Erişimi (Port <span id="lbl-telnet-port">2323</span>)</h3>
+                  <span class="state-pill" id="badge-telnet">Bilinmiyor</span>
+                </div>
+                <p>Yerel ağ üzerinden 2323 portundan Telnet erişimini açar.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="chk-telnet-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-preset-all">
+              Hepsini Aç (sUser + SSH 22 + Telnet 2323)
+            </button>
+          </div>
+
+          <!-- Superadmin-Only: CWMP Settings View, Quick-Copy & Update -->
+          <div class="feature-card cwmp-card hidden" id="card-cwmp">
+            <div class="feature-top">
+              <div class="feature-info">
+                <div class="feature-title-row">
+                  <h3>CWMP Ayarları (Sistem Araçları)</h3>
+                  <span class="state-pill ok">Süper Yönetici</span>
+                </div>
+                <p>Yönetim sunucusu (ACS) bilgilerini tek tıkla kopyalayın veya güncelleyin.</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-copy-cwmp-all">
+                Tümünü Kopyala
+              </button>
+            </div>
+
+            <div class="feature-body cwmp-body">
+              <div class="cwmp-switch-row">
+                <label class="check-line">
+                  <input type="checkbox" id="chk-cwmp-enable">
+                  <span>CWMP Etkin</span>
+                </label>
+                <label class="check-line">
+                  <input type="checkbox" id="chk-cwmp-inform">
+                  <span>Periyodik Bilgilendirme</span>
+                </label>
+                <div class="cwmp-interval-wrap">
+                  <span>Süre (sn)</span>
+                  <input id="input-cwmp-interval" type="number" min="5" value="3600" class="cwmp-mini-num">
+                </div>
+              </div>
+
+              <div class="cwmp-field">
+                <div class="field-row">
+                  <label for="input-cwmp-url">ACS Sunucu Adresi (URL)</label>
+                  <button type="button" class="mini-chip copy-field-btn" data-copy-from="input-cwmp-url">Kopyala</button>
+                </div>
+                <div class="pass-wrap">
+                  <input id="input-cwmp-url" type="password" spellcheck="false" placeholder="https://...">
+                  <button type="button" class="vis-btn toggle-vis cwmp-eye" data-target="input-cwmp-url" title="Göster / Gizle">Göster</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="cwmp-field">
+                  <div class="field-row">
+                    <label for="input-cwmp-user">ACS Kullanıcı Adı</label>
+                    <button type="button" class="mini-chip copy-field-btn" data-copy-from="input-cwmp-user">Kopyala</button>
+                  </div>
+                  <div class="pass-wrap">
+                    <input id="input-cwmp-user" type="password" spellcheck="false">
+                    <button type="button" class="vis-btn toggle-vis cwmp-eye" data-target="input-cwmp-user" title="Göster / Gizle">Göster</button>
+                  </div>
+                </div>
+                <div class="cwmp-field">
+                  <div class="field-row">
+                    <label for="input-cwmp-pass">ACS Şifresi</label>
+                    <button type="button" class="mini-chip copy-field-btn" data-copy-from="input-cwmp-pass">Kopyala</button>
+                  </div>
+                  <div class="pass-wrap">
+                    <input id="input-cwmp-pass" type="password">
+                    <button type="button" class="vis-btn toggle-vis cwmp-eye" data-target="input-cwmp-pass" title="Göster / Gizle">Göster</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cwmp-field">
+                <div class="field-row">
+                  <label for="input-cwmp-cr-url">Bağlantı İsteği Adresi (CR URL)</label>
+                  <button type="button" class="mini-chip copy-field-btn" data-copy-from="input-cwmp-cr-url">Kopyala</button>
+                </div>
+                <div class="pass-wrap">
+                  <input id="input-cwmp-cr-url" type="password" readonly>
+                  <button type="button" class="vis-btn toggle-vis cwmp-eye" data-target="input-cwmp-cr-url" title="Göster / Gizle">Göster</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="cwmp-field">
+                  <div class="field-row">
+                    <label for="input-cwmp-cr-user">CR Kullanıcı Adı</label>
+                    <button type="button" class="mini-chip copy-field-btn" data-copy-from="input-cwmp-cr-user">Kopyala</button>
+                  </div>
+                  <div class="pass-wrap">
+                    <input id="input-cwmp-cr-user" type="password" spellcheck="false">
+                    <button type="button" class="vis-btn toggle-vis cwmp-eye" data-target="input-cwmp-cr-user" title="Göster / Gizle">Göster</button>
+                  </div>
+                </div>
+                <div class="cwmp-field">
+                  <div class="field-row">
+                    <label for="input-cwmp-cr-pass">CR Şifresi</label>
+                    <button type="button" class="mini-chip copy-field-btn" data-copy-from="input-cwmp-cr-pass">Kopyala</button>
+                  </div>
+                  <div class="pass-wrap">
+                    <input id="input-cwmp-cr-pass" type="password">
+                    <button type="button" class="vis-btn toggle-vis cwmp-eye" data-target="input-cwmp-cr-pass" title="Göster / Gizle">Göster</button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-outline btn-full" id="btn-save-cwmp">
+                CWMP Ayarlarını Güncelle
+              </button>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button type="button" class="btn btn-dark btn-xl" id="btn-apply-all">
+              Değişiklikleri Modeme Uygula →
+            </button>
+            <button type="button" class="btn btn-text" id="btn-revert-defaults" title="Açılan SSH/Telnet portlarını kapatır ve varsa önceki ACS ayarını geri yükler">
+              Varsayılan güvenli duruma geri dön (SSH/Telnet kapat)
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Live Progress & Result -->
+        <div class="step-pane hidden" id="pane-step-3">
+          <div class="progress-head">
+            <div>
+              <span class="state-pill running" id="job-status-tag">İşlem Sürüyor</span>
+              <h1 id="pipeline-title">Ayarlar uygulanıyor…</h1>
+            </div>
+            <div class="timer-val" id="job-elapsed">00:00</div>
+          </div>
+
+          <ol class="clean-steps" id="clean-steps">
+            <li class="cs-item" data-step="login" data-state="idle">
+              <span class="cs-dot"></span>
+              <div>
+                <div class="cs-title">Modeme giriş yapılıyor</div>
+                <div class="cs-msg">Bekleniyor</div>
+              </div>
+            </li>
+            <li class="cs-item" data-step="backup_acs" data-state="idle">
+              <span class="cs-dot"></span>
+              <div>
+                <div class="cs-title">Mevcut modem ayarları yedekleniyor</div>
+                <div class="cs-msg">Bekleniyor</div>
+              </div>
+            </li>
+            <li class="cs-item" data-step="apply" data-state="idle">
+              <span class="cs-dot"></span>
+              <div>
+                <div class="cs-title">Yeni şifre ve seçili servisler uygulanıyor</div>
+                <div class="cs-msg">Bekleniyor</div>
+                <div class="fw-alert hidden" id="firewall-hint">
+                  <p>Modem henüz bilgisayara yanıt vermedi. Windows Güvenlik Duvarı engelliyor olabilir:</p>
+                  <div class="fw-code-row">
+                    <code id="fw-cmd">New-NetFirewallRule -DisplayName "sUser Unlock" -Direction Inbound -Protocol TCP -LocalPort 7547 -Action Allow</code>
+                    <button type="button" class="btn btn-dark btn-sm" id="btn-copy-fw">Kopyala</button>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <li class="cs-item" data-step="finish" data-state="idle">
+              <span class="cs-dot"></span>
+              <div>
+                <div class="cs-title">Güvenlik ayarları geri yükleniyor ve doğrulanıyor</div>
+                <div class="cs-msg">Bekleniyor</div>
+              </div>
+            </li>
+          </ol>
+
+          <div class="final-box hidden" id="result-summary"></div>
+
+          <div class="card-footer hidden" id="step3-actions">
+            <button type="button" class="btn btn-dark btn-xl hidden" id="btn-connect-suser">
+              Yeni sUser ile Bağlan (CWMP ve Ayarları Gör) →
+            </button>
+            <button type="button" class="btn btn-outline btn-xl" id="btn-restart">
+              Yeni İşlem Yap / Başa Dön
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="dev-footer">
+        <div class="dev-links">
+          <a href="https://alperenakkaya.dev" target="_blank" rel="noopener noreferrer">alperenakkaya.dev</a>
+          <span>•</span>
+          <a href="https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v" target="_blank" rel="noopener noreferrer">GitHub Proje Kaynağı</a>
+        </div>
+        <a class="star-link" href="https://github.com/AlperenAKKAYA99/SansurNet-sUser-Unlock-TP-Link-EB810v" target="_blank" rel="noopener noreferrer">
+          ★ Projeyi beğendiysen GitHub'da Star bırak!
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Slide-over Drawer: Advanced Settings -->
+  <div class="drawer-backdrop hidden" id="backdrop-settings"></div>
+  <aside class="drawer hidden" id="drawer-settings" aria-label="Gelişmiş Ayarlar">
+    <div class="drawer-head">
+      <h2>Gelişmiş Ayarlar</h2>
+      <button type="button" class="close-btn" id="btn-close-settings">Kapat</button>
+    </div>
+    <div class="drawer-body">
+      <div class="field">
+        <label for="select-bind-ip">Bilgisayar Ağ Kartı (Yerel IP)</label>
+        <select id="select-bind-ip">
+          <option value="">Otomatik algıla</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="input-target-user">Hedef Kullanıcı</label>
+          <input id="input-target-user" type="text" value="sUser">
+        </div>
+        <div class="field">
+          <label for="input-instance">CWMP User #</label>
+          <input id="input-instance" type="number" min="1" value="2">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="input-ssh-port">SSH Portu</label>
+          <input id="input-ssh-port" type="number" min="1" max="65535" value="22">
+        </div>
+        <div class="field">
+          <label for="input-telnet-port">Telnet Portu</label>
+          <input id="input-telnet-port" type="number" min="1" max="65535" value="2323">
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="input-acs-port">ACS Port</label>
+          <input id="input-acs-port" type="number" min="1" max="65535" value="7547">
+        </div>
+        <div class="field">
+          <label for="input-inform-interval">Inform (sn)</label>
+          <input id="input-inform-interval" type="number" min="5" value="30">
+        </div>
+        <div class="field">
+          <label for="input-timeout">Bekleme (sn)</label>
+          <input id="input-timeout" type="number" min="30" value="180">
+        </div>
+      </div>
+
+      <label class="check-line">
+        <input type="checkbox" id="chk-verify" checked>
+        <span>İşlem sonunda yeni şifreyle tek seferlik giriş testi yap</span>
+      </label>
+      <label class="check-line">
+        <input type="checkbox" id="chk-show-browser">
+        <span>Hata ayıklama: harici tarayıcıyla aç (opsiyonel Playwright; varsayılan saf Python)</span>
+      </label>
+      <label class="check-line">
+        <input type="checkbox" id="chk-dry-run">
+        <span>Simülasyon modu (Dry Run — modemde değişiklik yapma)</span>
+      </label>
+
+      <div class="drawer-divider"></div>
+      <button type="button" class="btn btn-outline btn-full" id="btn-verify-only">
+        Sadece Tek Giriş Testi Yap (1 Deneme)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-over Drawer: Technical Logs & XML -->
+  <div class="drawer-backdrop hidden" id="backdrop-logs"></div>
+  <aside class="drawer drawer-wide hidden" id="drawer-logs" aria-label="Teknik Kayıtlar">
+    <div class="drawer-head">
+      <h2>Teknik Kayıtlar</h2>
+      <div class="drawer-head-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-download-diag">Rapor İndir</button>
+        <button type="button" class="close-btn" id="btn-close-logs">Kapat</button>
+      </div>
+    </div>
+    <div class="drawer-tabs">
+      <button type="button" class="d-tab active" data-dtab="logs">Canlı Günlük</button>
+      <button type="button" class="d-tab" data-dtab="xml">CWMP XML (<span id="xml-count">0</span>)</button>
+      <button type="button" class="d-tab" data-dtab="probe">Ham Tarama Verisi</button>
+    </div>
+    <div class="drawer-body drawer-scroll">
+      <div class="d-pane active" id="dpane-logs">
+        <div class="log-list" id="log-stream">
+          <div class="empty-msg">Henüz işlem kaydı yok.</div>
+        </div>
+      </div>
+      <div class="d-pane" id="dpane-xml">
+        <div class="xml-split">
+          <div class="xml-files" id="xml-list">
+            <div class="empty-msg">Henüz XML paketi yok.</div>
+          </div>
+          <pre class="xml-code" id="xml-preview">Bir dosya seçin.</pre>
+        </div>
+      </div>
+      <div class="d-pane" id="dpane-probe">
+        <div id="probe-raw" class="empty-msg">Henüz modem taraması yapılmadı.</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
